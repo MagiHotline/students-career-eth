@@ -25,6 +25,8 @@ describe("StudentCareer", function () {
     );
   });
 
+  it("")
+
   it("SuperAdmin può aggiungere un admin", async function () {
     await studentCareer.addAdmin(admin.address);
     expect(await studentCareer.admins(admin.address)).to.equal(true);
@@ -53,6 +55,17 @@ describe("StudentCareer", function () {
     expect(certs.length).to.equal(1);
     expect(certs[0].courseName).to.equal("Blockchain 101");
     expect(certs[0].documentHash).to.equal(hash);
+  });
+
+  it("Non istituzioni non possono rilasciare i certificati", async function () {
+
+    const hash = ethers.keccak256(ethers.toUtf8Bytes("certificate"));
+
+    await expect(studentCareer.connect(outsider).addCertificate(
+      student.address,
+      "Blockchian 102",
+      hash
+    )).to.be.revertedWith("Solo un'istituzione puo' emettere certificati");
   });
 
   it("Non admin non possono aggiungere istituzioni", async function () {
